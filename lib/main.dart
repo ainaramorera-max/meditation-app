@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'teaching_page.dart';
+import 'select_time_page.dart';
 
 void main() {
   runApp(const MeditacionApp());
@@ -19,7 +21,13 @@ class MeditacionApp extends StatelessWidget {
           seedColor: const Color(0xFF4A7856),
         ),
       ),
-      home: const PantallaInicio(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const PantallaInicio(),
+        '/teaching': (context) => const TeachingPage(),
+        '/select-time': (context) => const SelectTimePage(),
+        '/meditacion': (context) => const PantallaInicio(),
+      },
     );
   }
 }
@@ -153,9 +161,11 @@ class _PantallaInicioState extends State<PantallaInicio> {
 
             const SizedBox(height: 40),
 
-            // BOTÓN INICIAR / DETENER
+            // BOTÓN INICIAR MEDITACIÓN (Navega a Enseñanza)
             ElevatedButton(
-              onPressed: _estaMeditando ? _detenerMeditacion : _iniciarMeditacion,
+              onPressed: _estaMeditando ? _detenerMeditacion : () {
+                Navigator.pushNamed(context, '/teaching');
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor:
                     _estaMeditando ? Colors.red : const Color(0xFF4A7856),
@@ -166,7 +176,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
                 ),
               ),
               child: Text(
-                _estaMeditando ? 'Detener' : 'Iniciar',
+                _estaMeditando ? 'Detener' : 'Iniciar Meditación',
                 style: const TextStyle(color: Colors.white, fontSize: 18),
               ),
             ),
