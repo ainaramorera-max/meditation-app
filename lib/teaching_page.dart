@@ -12,7 +12,7 @@ class _TeachingPageState extends State<TeachingPage>
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
 
-  final List<TeachingContent> _enseñanzas = [
+  final List<TeachingContent> _ensenanzas = [
     TeachingContent(
       titulo: 'El Ahora Eterno',
       autor: 'Tradición Budista',
@@ -69,7 +69,7 @@ class _TeachingPageState extends State<TeachingPage>
   void _nextTeaching() {
     setState(() {
       _animationController.reset();
-      _currentIndex = (_currentIndex + 1) % _enseñanzas.length;
+      _currentIndex = (_currentIndex + 1) % _ensenanzas.length;
       _animationController.forward();
     });
   }
@@ -78,14 +78,14 @@ class _TeachingPageState extends State<TeachingPage>
     setState(() {
       _animationController.reset();
       _currentIndex =
-          (_currentIndex - 1 + _enseñanzas.length) % _enseñanzas.length;
+          (_currentIndex - 1 + _ensenanzas.length) % _ensenanzas.length;
       _animationController.forward();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final teaching = _enseñanzas[_currentIndex];
+    final teaching = _ensenanzas[_currentIndex];
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -231,7 +231,7 @@ class _TeachingPageState extends State<TeachingPage>
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: List.generate(
-                            _enseñanzas.length,
+                            _ensenanzas.length,
                             (index) => Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 6),
                               child: Container(
