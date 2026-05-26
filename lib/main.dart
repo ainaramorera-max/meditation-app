@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'teaching_page.dart';
 import 'select_time_page.dart';
 import 'countdown_page.dart';
+import 'progress_page.dart';
 
 void main() {
   runApp(const MeditacionApp());
@@ -27,6 +28,7 @@ class MeditacionApp extends StatelessWidget {
         '/teaching': (context) => const TeachingPage(),
         '/select-time': (context) => const SelectTimePage(),
         '/countdown': (context) => const CountdownPage(),
+        '/progress': (context) => const ProgressPage(),
       },
     );
   }
@@ -231,6 +233,49 @@ class _PantallaInicioState extends State<PantallaInicio> {
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
                                     letterSpacing: 1,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        // Botón "Progreso"
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            gradient: LinearGradient(
+                              colors: [
+                                const Color(0xFFB5D9A5),
+                                const Color(0xFFA8CEAA),
+                              ],
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF9BC98B)
+                                    .withOpacity(0.25),
+                                blurRadius: 12,
+                                spreadRadius: 3,
+                              ),
+                            ],
+                          ),
+                          child: Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.pushNamed(context, '/progress');
+                              },
+                              borderRadius: BorderRadius.circular(12),
+                              child: const Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 40, vertical: 12),
+                                child: Text(
+                                  'Progreso',
+                                  style: TextStyle(
+                                    color: Color(0xFF5B7A52),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 0.8,
                                   ),
                                 ),
                               ),
