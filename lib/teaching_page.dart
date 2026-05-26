@@ -16,26 +16,30 @@ class _TeachingPageState extends State<TeachingPage>
     TeachingContent(
       texto:
           '"El pasado ya no es. El futuro aún no ha llegado. Solo existe este momento. En este preciso instante reside toda la vida, toda la paz, toda la verdad. Cuando la mente descansa en el presente, se disuelven las preocupaciones y surge la claridad."',
+      origen: 'Budismo Zen',
       emoji: '🌿',
     ),
     TeachingContent(
       texto:
           '"En cada inhalación, recibimos la energía del universo. En cada exhalación, liberamos lo que ya no necesitamos. La respiración es el puente entre el cuerpo y el espíritu. Al dominar la respiración, dominas tu propia existencia."',
+      origen: 'Tradicion Hindú - Pranayama',
       emoji: '🌬️',
     ),
     TeachingContent(
       texto:
-          '"No luches contra la corriente de la vida. Como el agua que fluye alrededor de la piedra, sigue el camino natural. En la aceptación descubrirás fuerza. En la quietud, encontrarás movimiento."',
+          '"No luches contra la corriente de la vida. Como el agua que fluye alrededor de la piedra, sigue el camino natural. En la aceptacion descubriras fuerza. En la quietud, encontraras movimiento."',
+      origen: 'Taoismo',
       emoji: '💧',
     ),
     TeachingContent(
       texto:
-          '"Dentro de cada ser existe la semilla de la iluminación. La meditación no crea nada nuevo; simplemente quita los obstáculos para que brille tu verdadera naturaleza. Eres ya lo que buscas."',
+          '"Dentro de cada ser existe la semilla de la iluminacion. La meditacion no crea nada nuevo; simplemente quita los obstaculos para que brille tu verdadera naturaleza. Eres ya lo que buscas."',
+      origen: 'Budismo Zen',
       emoji: '🌱',
     ),
   ];
 
-  int _currentIndex = 0;
+  final int _currentIndex = 0;
 
   @override
   void initState() {
@@ -155,20 +159,43 @@ class _TeachingPageState extends State<TeachingPage>
                               width: 1.5,
                             ),
                           ),
-                          child: Text(
-                            teaching.texto,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              color: Color(0xFF3D5647),
-                              height: 1.8,
-                              letterSpacing: 0.3,
-                              fontStyle: FontStyle.italic,
-                            ),
-                            textAlign: TextAlign.center,
+                          child: Column(
+                            children: [
+                              Text(
+                                teaching.texto,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: Color(0xFF3D5647),
+                                  height: 1.8,
+                                  letterSpacing: 0.3,
+                                  fontStyle: FontStyle.italic,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 16),
+                              // Separador
+                              Container(
+                                width: 40,
+                                height: 1,
+                                color: const Color(0xFF9BC98B).withOpacity(0.5),
+                              ),
+                              const SizedBox(height: 12),
+                              // Origen de la ensenanza
+                              Text(
+                                'Inspirado en: ${teaching.origen}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Color(0xFF7BA86D),
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 0.5,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
                           ),
                         ),
                         const SizedBox(height: 60),
-                        // Botón "Iniciar Meditación"
+                        // Botón "Comenzar"
                         Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
@@ -199,7 +226,7 @@ class _TeachingPageState extends State<TeachingPage>
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 50, vertical: 16),
                                 child: Text(
-                                  'Iniciar Meditación',
+                                  'Comenzar',
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 18,
@@ -227,10 +254,12 @@ class _TeachingPageState extends State<TeachingPage>
 
 class TeachingContent {
   final String texto;
+  final String origen;
   final String emoji;
 
   TeachingContent({
     required this.texto,
+    required this.origen,
     required this.emoji,
   });
 }

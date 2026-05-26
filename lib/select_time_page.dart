@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'countdown_page.dart';
 
 class SelectTimePage extends StatefulWidget {
   const SelectTimePage({super.key});
@@ -106,15 +107,6 @@ class _SelectTimePageState extends State<SelectTimePage>
           icon: const Icon(Icons.arrow_back, color: Color(0xFF5B7A52)),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text(
-          'Selecciona tu Sesión',
-          style: TextStyle(
-            color: Color(0xFF5B7A52),
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-            letterSpacing: 0.5,
-          ),
-        ),
         centerTitle: true,
       ),
       body: Container(
@@ -138,7 +130,7 @@ class _SelectTimePageState extends State<SelectTimePage>
                 right: -20,
                 child: Opacity(
                   opacity: 0.1,
-                  child: Icon(Icons.leaf, size: 150, color: const Color(0xFF8B7355)),
+                  child: Icon(Icons.eco, size: 150, color: const Color(0xFF8B7355)),
                 ),
               ),
               Positioned(
@@ -162,7 +154,7 @@ class _SelectTimePageState extends State<SelectTimePage>
                 left: -50,
                 child: Opacity(
                   opacity: 0.07,
-                  child: Icon(Icons.leaf, size: 140, color: const Color(0xFF8B7355)),
+                  child: Icon(Icons.eco, size: 140, color: const Color(0xFF8B7355)),
                 ),
               ),
               // Contenido principal
@@ -179,8 +171,8 @@ class _SelectTimePageState extends State<SelectTimePage>
                           scale: Tween<double>(begin: 0.95, end: 1.05)
                               .animate(_pulseController),
                           child: Container(
-                            width: 140,
-                            height: 140,
+                            width: 160,
+                            height: 160,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               gradient: LinearGradient(
@@ -189,14 +181,21 @@ class _SelectTimePageState extends State<SelectTimePage>
                                 colors: [
                                   const Color(0xFF9BC98B),
                                   const Color(0xFF7BA86D),
+                                  const Color(0xFF5B7A52),
                                 ],
                               ),
                               boxShadow: [
                                 BoxShadow(
                                   color: const Color(0xFF9BC98B)
-                                      .withOpacity(0.4),
-                                  blurRadius: 25,
-                                  spreadRadius: 10,
+                                      .withOpacity(0.5),
+                                  blurRadius: 30,
+                                  spreadRadius: 12,
+                                ),
+                                BoxShadow(
+                                  color: const Color(0xFF7BA86D)
+                                      .withOpacity(0.3),
+                                  blurRadius: 15,
+                                  spreadRadius: 5,
                                 ),
                               ],
                             ),
@@ -204,9 +203,10 @@ class _SelectTimePageState extends State<SelectTimePage>
                               child: Text(
                                 _formatearTiempo(_selectedTime),
                                 style: const TextStyle(
-                                  fontSize: 48,
+                                  fontSize: 52,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white,
+                                  letterSpacing: 1,
                                 ),
                               ),
                             ),
@@ -215,7 +215,7 @@ class _SelectTimePageState extends State<SelectTimePage>
                         const SizedBox(height: 50),
                         // Subtítulo
                         const Text(
-                          'Elige tu sesión ideal',
+                          'Selecciona la duración',
                           style: TextStyle(
                             fontSize: 16,
                             color: Color(0xFFC89968),
@@ -247,7 +247,7 @@ class _SelectTimePageState extends State<SelectTimePage>
                           ),
                         ),
                         const SizedBox(height: 60),
-                        // Botón "Iniciar Meditación"
+                        // Botón "Comenzar"
                         Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
@@ -270,15 +270,16 @@ class _SelectTimePageState extends State<SelectTimePage>
                             color: Colors.transparent,
                             child: InkWell(
                               onTap: () {
+                                CountdownPage.selectedSeconds = _selectedTime;
                                 Navigator.of(context)
-                                    .pushReplacementNamed('/meditacion');
+                                    .pushReplacementNamed('/countdown');
                               },
                               borderRadius: BorderRadius.circular(16),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 50, vertical: 16),
                                 child: Text(
-                                  'Iniciar Meditación',
+                                  'Comenzar',
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 20,

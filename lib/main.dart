@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'dart:async';
 import 'teaching_page.dart';
 import 'select_time_page.dart';
+import 'countdown_page.dart';
 
 void main() {
   runApp(const MeditacionApp());
@@ -26,7 +26,7 @@ class MeditacionApp extends StatelessWidget {
         '/': (context) => const PantallaInicio(),
         '/teaching': (context) => const TeachingPage(),
         '/select-time': (context) => const SelectTimePage(),
-        '/meditacion': (context) => const PantallaInicio(),
+        '/countdown': (context) => const CountdownPage(),
       },
     );
   }
@@ -40,75 +40,6 @@ class PantallaInicio extends StatefulWidget {
 }
 
 class _PantallaInicioState extends State<PantallaInicio> {
-  int _segundosRestantes = 60;
-  bool _estaMeditando = false;
-  Timer? _timer;
-
-  // Botón para elegir tiempo
-  Widget _botonTiempo(int segundos, String texto) {
-    return ElevatedButton(
-      onPressed: _estaMeditando
-          ? null
-          : () {
-              setState(() {
-                _segundosRestantes = segundos;
-              });
-            },
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF4A7856),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-      ),
-      child: Text(
-        texto,
-        style: const TextStyle(color: Colors.white),
-      ),
-    );
-  }
-
-  // Convertir segundos → MM:SS
-  String _formatearTiempo(int segundos) {
-    final minutos = segundos ~/ 60;
-    final seg = segundos % 60;
-
-    final minStr = minutos.toString().padLeft(2, '0');
-    final segStr = seg.toString().padLeft(2, '0');
-
-    return '$minStr:$segStr';
-  }
-
-  // Iniciar temporizador
-  void _iniciarMeditacion() {
-    if (_estaMeditando) return;
-
-    setState(() {
-      _estaMeditando = true;
-    });
-
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (_segundosRestantes == 0) {
-        timer.cancel();
-        setState(() {
-          _estaMeditando = false;
-        });
-      } else {
-        setState(() {
-          _segundosRestantes--;
-        });
-      }
-    });
-  }
-
-  // Detener temporizador
-  void _detenerMeditacion() {
-    _timer?.cancel();
-    setState(() {
-      _estaMeditando = false;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -151,6 +82,43 @@ class _PantallaInicioState extends State<PantallaInicio> {
                   ),
                 ),
               ),
+              // Elementos decorativos adicionales estilo acuarela
+              Positioned(
+                top: 40,
+                left: 20,
+                child: Opacity(
+                  opacity: 0.08,
+                  child: Icon(
+                    Icons.eco,
+                    size: 80,
+                    color: const Color(0xFF9BC98B),
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: 100,
+                right: 30,
+                child: Opacity(
+                  opacity: 0.07,
+                  child: Icon(
+                    Icons.water_drop,
+                    size: 60,
+                    color: const Color(0xFF5B7A52),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 60,
+                right: 40,
+                child: Opacity(
+                  opacity: 0.06,
+                  child: Icon(
+                    Icons.eco,
+                    size: 70,
+                    color: const Color(0xFFC89968),
+                  ),
+                ),
+              ),
               // Contenido principal
               Center(
                 child: SingleChildScrollView(
@@ -159,36 +127,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // Icono decorativo
-                        Container(
-                          width: 100,
-                          height: 100,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                const Color(0xFF9BC98B),  // Verde pastel
-                                const Color(0xFF7BA86D),  // Verde más oscuro
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFF9BC98B)
-                                    .withOpacity(0.3),
-                                blurRadius: 20,
-                                spreadRadius: 8,
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.self_improvement,
-                            size: 60,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 40),
+                        const SizedBox(height: 20),
                         // Título
                         const Text(
                           'Bubiterapia',
@@ -286,7 +225,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 60, vertical: 18),
                                 child: Text(
-                                  'Iniciar Meditación',
+                                  'Comenzar',
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 20,
