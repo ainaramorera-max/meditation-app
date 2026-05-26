@@ -191,7 +191,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
                         const SizedBox(height: 40),
                         // Título
                         const Text(
-                          'Bosque Zen',
+                          'Bubiterapia',
                           style: TextStyle(
                             fontSize: 40,
                             fontWeight: FontWeight.bold,
@@ -243,12 +243,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
                           child: const Column(
                             children: [
                               Text(
-                                '🧘',
-                                style: TextStyle(fontSize: 40),
-                              ),
-                              SizedBox(height: 12),
-                              Text(
-                                'Conecta contigo mismo a través de la meditación consciente.\n\nDeja que cada respiración te lleve más profundo hacia la paz.',
+                                'Respira profundo. Tu paz interior te espera.',
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Color(0xFF5B7A52),

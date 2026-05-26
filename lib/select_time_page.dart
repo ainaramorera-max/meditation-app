@@ -123,37 +123,46 @@ class _SelectTimePageState extends State<SelectTimePage>
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              const Color(0xFFD9E8D8),
-              const Color(0xFFE8DCC8),
+              const Color(0xFFE8D7C3),  // Marrón claro
+              const Color(0xFFF0E4D4),  // Marrón muy claro
+              const Color(0xFFD9D0E8),  // Azul muy suave
             ],
           ),
         ),
         child: SafeArea(
           child: Stack(
             children: [
-              // Decoraciones de fondo
+              // Decoraciones de fondo - hojas y ramas
               Positioned(
-                top: -30,
-                right: -30,
+                top: -40,
+                right: -20,
+                child: Opacity(
+                  opacity: 0.1,
+                  child: Icon(Icons.leaf, size: 150, color: const Color(0xFF8B7355)),
+                ),
+              ),
+              Positioned(
+                top: 20,
+                left: -30,
                 child: Opacity(
                   opacity: 0.08,
-                  child: Icon(
-                    Icons.eco,
-                    size: 150,
-                    color: const Color(0xFF5B7A52),
-                  ),
+                  child: Icon(Icons.eco, size: 120, color: const Color(0xFF9BC98B)),
                 ),
               ),
               Positioned(
                 bottom: -50,
+                right: -40,
+                child: Opacity(
+                  opacity: 0.09,
+                  child: Icon(Icons.eco, size: 180, color: const Color(0xFFC89968)),
+                ),
+              ),
+              Positioned(
+                bottom: 100,
                 left: -50,
                 child: Opacity(
-                  opacity: 0.08,
-                  child: Icon(
-                    Icons.eco,
-                    size: 150,
-                    color: const Color(0xFF5B7A52),
-                  ),
+                  opacity: 0.07,
+                  child: Icon(Icons.leaf, size: 140, color: const Color(0xFF8B7355)),
                 ),
               ),
               // Contenido principal
@@ -206,7 +215,7 @@ class _SelectTimePageState extends State<SelectTimePage>
                         const SizedBox(height: 50),
                         // Subtítulo
                         const Text(
-                          'Elige la duración de tu sesión',
+                          'Elige tu sesión ideal',
                           style: TextStyle(
                             fontSize: 16,
                             color: Color(0xFFC89968),
@@ -223,31 +232,17 @@ class _SelectTimePageState extends State<SelectTimePage>
                             borderRadius: BorderRadius.circular(16),
                             color: Colors.white.withOpacity(0.3),
                             border: Border.all(
-                              color: const Color(0xFF9BC98B).withOpacity(0.3),
+                              color: const Color(0xFFC89968).withOpacity(0.3),
                               width: 1,
                             ),
                           ),
-                          child: Column(
+                          child: Row(
+                            mainAxisAlignment:
+                                MainAxisAlignment.spaceEvenly,
                             children: [
-                              const Text(
-                                'Duración',
-                                style: TextStyle(
-                                  color: Color(0xFF5B7A52),
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                  letterSpacing: 0.3,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  _botonTiempo(300, '5 min'),
-                                  _botonTiempo(600, '10 min'),
-                                  _botonTiempo(900, '15 min'),
-                                ],
-                              ),
+                              _botonTiempo(300, '5 min'),
+                              _botonTiempo(600, '10 min'),
+                              _botonTiempo(900, '15 min'),
                             ],
                           ),
                         ),
