@@ -109,7 +109,9 @@ class _CountdownPageState extends State<CountdownPage>
 
   @override
   void dispose() {
-    _timer.cancel();
+    if (_isRunning) {
+      _timer.cancel();
+    }
     _breatheController.dispose();
     _fadeController.dispose();
     super.dispose();
